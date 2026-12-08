@@ -9,11 +9,10 @@ Servo servoLinksAchter;
 Servo servoRechtsAchter;
 Servo servoRechtsVoor;
 const int irSensorLijn1 = 3;
-const int servoRechtsAchterPin = 6;
-const int servoRechtsVoorPin = 5;
-const int servoLinksPinVoor = 4;
+const int servoRechtsAchterPin = 5;
+const int servoRechtsVoorPin = 4;
+const int servoLinksPinVoor = 6;
 const int servoLinksPinAchter = 7;
-boolean lijnGedetecteerd = digitalRead(irSensorLijn1);
 void setup() {
   servoLinksVoor.attach(servoLinksPinVoor);
   servoRechtsAchter.attach(servoRechtsAchterPin);
@@ -23,19 +22,22 @@ void setup() {
 }
 
 void loop() {
-
-if(irSensorLijn1 == LOW){
+boolean lijnGedetecteerd = digitalRead(irSensorLijn1);
+if(lijnGedetecteerd == HIGH){
   servoLinksVoor.write(90);
   servoLinksAchter.write(90);
   servoRechtsAchter.write(90);
   servoRechtsVoor.write(90);
-}
-else{
+}else if(lijnGedetecteerd == LOW){
+  servoLinksVoor.write(0);
+  servoLinksAchter.write(0);
+  servoRechtsAchter.write(0);
+  servoRechtsVoor.write(0);
+}else{
   servoLinksVoor.write(180);
 servoRechtsAchter.write(180);
 servoRechtsVoor.write(180);
 servoLinksAchter.write(180);
-
 }
 
 }
