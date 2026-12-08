@@ -23,16 +23,19 @@ void setup() {
 }
 
 void loop() {
-servoLinksVoor.write(180);
+
+if(irSensorLijn1 == LOW){
+  servoLinksVoor.write(90);
+  servoLinksAchter.write(90);
+  servoRechtsAchter.write(90);
+  servoRechtsVoor.write(90);
+}
+else{
+  servoLinksVoor.write(180);
 servoRechtsAchter.write(180);
 servoRechtsVoor.write(180);
 servoLinksAchter.write(180);
 
-if(irSensorLijn1 == LOW){
-  servoLinksVoor.write(180);
-  servoLinksAchter.write(180);
-  servoRechtsAchter.write(0);
-  servoRechtsVoor.write(0);
 }
 
 }
